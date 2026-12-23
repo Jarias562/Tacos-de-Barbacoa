@@ -1,6 +1,6 @@
 {
-  "name": "Tacos de Barbacoa - Pedidos",
-  "short_name": "Tacos Pedidos",
+  "name": "Tacos de Barbacoa",
+  "short_name": "Tacos de Barbacoa",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4eee7",
