@@ -83,26 +83,7 @@ function registerOrder(){
  const order={id:Date.now(),number:nextNumber(),createdAt:new Date().toISOString(),quantities:{...quantities},count:countTacos(),total:totalFor()};
  const orders=getOrders();orders.push(order);saveOrders(orders);lastOrder=order;quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update();
  // La comanda se guarda en el historial; la descarga queda a elección del usuario.
- alert('Pedido '+order.number+' registrado. La comanda se descargó como imagen.');
-}
-function receiptCanvas(order){
- const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=900;c.height=1050;
- ctx.fillStyle='#fffaf2';ctx.fillRect(0,0,c.width,c.height);
- ctx.strokeStyle='#96351f';ctx.lineWidth=8;ctx.strokeRect(25,25,850,1000);
- ctx.textAlign='center';ctx.fillStyle='#96351f';ctx.font='bold 52px Arial';ctx.fillText('TACOS DE BARBACOA',450,115);
- ctx.fillStyle='#766a62';ctx.font='26px Arial';ctx.fillText('COMANDA DE PEDIDO',450,165);
- ctx.fillStyle='#2b211c';ctx.font='bold 38px Arial';ctx.fillText('ORDEN #'+order.number,450,235);
- ctx.font='24px Arial';ctx.fillStyle='#766a62';ctx.fillText(dateText(order.createdAt),450,285);
- ctx.textAlign='left';ctx.fillStyle='#2b211c';ctx.font='bold 28px Arial';ctx.fillText('PRODUCTO',90,380);ctx.textAlign='right';ctx.fillText('CANT.',810,380);
- ctx.strokeStyle='#d8c8b7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(85,405);ctx.lineTo(815,405);ctx.stroke();
- let y=475;products.forEach(p=>{if(order.quantities[p.id]>0){ctx.textAlign='left';ctx.fillStyle='#2b211c';ctx.font='27px Arial';ctx.fillText(p.name,90,y);ctx.textAlign='right';ctx.font='bold 29px Arial';ctx.fillText(String(order.quantities[p.id]),810,y);y+=75}});
- ctx.beginPath();ctx.moveTo(85,Math.max(y+10,650));ctx.lineTo(815,Math.max(y+10,650));ctx.stroke();
- const base=Math.max(y+90,740);ctx.textAlign='left';ctx.fillStyle='#2b211c';ctx.font='bold 28px Arial';ctx.fillText('TOTAL DE TACOS',90,base);
- ctx.textAlign='right';ctx.fillText(String(order.count),810,base);
- ctx.textAlign='center';ctx.fillStyle='#96351f';ctx.font='bold 34px Arial';ctx.fillText('TOTAL A PAGAR',450,base+100);
- ctx.font='bold 62px Arial';ctx.fillText(money(order.total)+' MXN',450,base+175);
- ctx.fillStyle='#766a62';ctx.font='24px Arial';ctx.fillText('¡GRACIAS POR SU COMPRA!',450,960);
- return c;
+ alert('Pedido '+order.number+' registrado correctamente. Puedes consultarlo en el historial de la aplicación.');
 }
 
 function renderHistory(){
