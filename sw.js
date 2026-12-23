@@ -1,4 +1,4 @@
-const CACHE="tacos-pedidos-v5";
+const CACHE="tacos-pedidos-v6";
 const FILES=["./","./index.html","./manifest.json","./icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
