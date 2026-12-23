@@ -81,7 +81,7 @@ function dateText(d){return new Date(d).toLocaleString('es-MX',{dateStyle:'short
 function nextNumber(){return String(getOrders().length+1).padStart(4,'0')}
 function registerOrder(){
  const order={id:Date.now(),number:nextNumber(),createdAt:new Date().toISOString(),quantities:{...quantities},count:countTacos(),total:totalFor()};
- const orders=getOrders();orders.push(order);saveOrders(orders);lastOrder=order;quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update();$('downloadLast').disabled=false;
+ const orders=getOrders();orders.push(order);saveOrders(orders);lastOrder=order;quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update();
  // La comanda se guarda en el historial; la descarga queda a elección del usuario.
  alert('Pedido '+order.number+' registrado. La comanda se descargó como imagen.');
 }
@@ -104,7 +104,7 @@ function receiptCanvas(order){
  ctx.fillStyle='#766a62';ctx.font='24px Arial';ctx.fillText('¡GRACIAS POR SU COMPRA!',450,960);
  return c;
 }
-function downloadReceipt(order){const c=receiptCanvas(order);c.toBlob(blob=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Comanda-'+order.number+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)})}
+
 function renderHistory(){
  const all=getOrders(),today=new Date().toDateString(),todays=all.filter(o=>new Date(o.createdAt).toDateString()===today);
  $('todayLabel').textContent=new Date().toLocaleDateString('es-MX',{dateStyle:'full'});
