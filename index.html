@@ -60,7 +60,7 @@ footer{text-align:center;color:#978a80;font-size:11px;padding:8px 0 20px}
   <h2 class="section-title">Resumen de ventas de hoy</h2><p class="hint" id="todayLabel"></p>
   <div class="stats"><div class="stat"><small>Pedidos registrados</small><strong id="ordersCount">0</strong></div><div class="stat"><small>Venta total</small><strong id="salesTotal">$0.00</strong></div><div class="stat"><small>Tacos vendidos</small><strong id="tacosCount">0</strong></div><div class="stat"><small>Precio por taco</small><strong>$17</strong></div></div>
  </div>
- <div class="panel"><h2 class="section-title">Historial de comandas</h2><div id="history"></div><div class="history-actions"><button class="btn secondary" id="deleteAllOrders" type="button">Mover todas a eliminadas</button></div></div><div class="panel deleted-panel"><h2 class="section-title">Comandas eliminadas</h2><p class="deleted-note">Estas comandas ya no cuentan en las ventas. Puedes conservarlas aquí o borrarlas definitivamente.</p><div id="deletedHistory"></div><div class="history-actions"><button class="btn secondary" id="purgeDeleted" type="button">Borrar eliminadas para siempre</button></div></div>
+ <div class="panel" id="historyPanel"><h2 class="section-title">Historial de comandas</h2><div id="history"></div><div class="history-actions"><button class="btn secondary" id="deleteAllOrders" type="button">Mover todas a eliminadas</button><button class="btn secondary" id="showDeleted" type="button">Comandas eliminadas</button></div></div><div class="panel deleted-panel hidden" id="deletedPanel"><div class="history-actions" style="margin-top:0;margin-bottom:10px"><button class="btn secondary" id="backToHistory" type="button">Volver al historial</button></div><h2 class="section-title">Comandas eliminadas</h2><p class="deleted-note">Aquí puedes consultar las comandas que quitaste del historial de ventas.</p><div id="deletedHistory"></div><div class="history-actions"><button class="btn secondary" id="purgeDeleted" type="button">Borrar eliminadas para siempre</button></div></div>
 </section>
 <footer>Los pedidos se almacenan localmente en este dispositivo.</footer>
 </main>
@@ -85,7 +85,7 @@ function registerOrder(){
  const order={id:Date.now(),number:nextNumber(),createdAt:new Date().toISOString(),quantities:{...quantities},count:countTacos(),total:totalFor()};
  const orders=getOrders();orders.push(order);saveOrders(orders);lastOrder=order;quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update();
  // La comanda se guarda en el historial; la descarga queda a elección del usuario.
- alert('Pedido '+order.number+' registrado correctamente. Puedes consultarlo en el historial de la aplicación.');
+ // Guardado silencioso: el pedido queda registrado en el historial de ventas.
 }
 
 function orderCard(o,deleted=false){
@@ -101,7 +101,7 @@ function renderHistory(){
  $('ordersCount').textContent=todays.length;$('salesTotal').textContent=money(todays.reduce((s,o)=>s+o.total,0));$('tacosCount').textContent=todays.reduce((s,o)=>s+o.count,0);
  $('history').innerHTML=all.slice().reverse().map(o=>orderCard(o)).join('')||'<div class="empty">Todavía no hay pedidos registrados.</div>';
  $('deletedHistory').innerHTML=deleted.slice().reverse().map(o=>orderCard(o,true)).join('')||'<div class="empty">No hay comandas eliminadas.</div>';
- $('deleteAllOrders').disabled=all.length===0;$('purgeDeleted').disabled=deleted.length===0;
+ $('deleteAllOrders').disabled=all.length===0;$('purgeDeleted').disabled=deleted.length===0;$('showDeleted').textContent=deleted.length?'Comandas eliminadas ('+deleted.length+')':'Comandas eliminadas';
  document.querySelectorAll('[data-delete-order]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.deleteOrder;if(confirm('¿Mover esta comanda a “Comandas eliminadas”?'))moveOrderToDeleted(id)}));
 }
 $('deleteAllOrders').addEventListener('click',()=>{
@@ -109,6 +109,8 @@ $('deleteAllOrders').addEventListener('click',()=>{
  if(!confirm('¿Mover todas las comandas del historial a “Comandas eliminadas”? Las ventas se actualizarán y podrás borrarlas definitivamente después.'))return;
  saveDeletedOrders([...getDeletedOrders(),...active]);saveOrders([]);renderHistory();alert('Comandas eliminadas del historial y guardadas en “Comandas eliminadas”.');
 });
+$('showDeleted').addEventListener('click',()=>{$('historyPanel').classList.add('hidden');$('deletedPanel').classList.remove('hidden');});
+$('backToHistory').addEventListener('click',()=>{$('deletedPanel').classList.add('hidden');$('historyPanel').classList.remove('hidden');});
 $('purgeDeleted').addEventListener('click',()=>{
  if(!getDeletedOrders().length)return;
  if(!confirm('¿Borrar para siempre todas las comandas eliminadas? Esta acción no se puede deshacer.'))return;
