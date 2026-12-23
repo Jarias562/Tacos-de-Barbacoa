@@ -124,7 +124,7 @@ $('backToHistory').addEventListener('click',()=>{$('deletedPanel').classList.add
 $('purgeDeleted').addEventListener('click',async()=>{
  if(!getDeletedOrders().length)return;
  if(!await appDialog('¿Borrar para siempre todas las comandas eliminadas? Esta acción no se puede deshacer.',{confirmMode:true}))return;
- saveDeletedOrders([]);renderHistory();appDialog('Comandas eliminadas definitivamente.');
+ saveDeletedOrders([]);renderHistory();await appDialog('Comandas eliminadas definitivamente.');show('new');
 });
 $('register').addEventListener('click',registerOrder);
 $('clear').addEventListener('click',()=>{quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update()});
