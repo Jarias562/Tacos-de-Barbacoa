@@ -9,17 +9,17 @@
 <title>Tacos de Barbacoa | Pedidos</title>
 <style>
 :root{--red:#96351f;--red2:#b84728;--cream:#fff8ed;--ink:#2b211c;--muted:#766a62;--line:#eadfd2;--green:#18794e}
-*{box-sizing:border-box}body{margin:0;background:#f4eee7;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,#762713,#ae4727);color:#fff;padding:22px 18px 25px;border-radius:0 0 24px 24px;box-shadow:0 5px 18px #4b241b25}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fffaf4 0%,#f7f1e9 100%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 18%,#f2c77d55 0 10%,transparent 28%),linear-gradient(135deg,#6f2c1d,#a7462b 58%,#c46a3e);color:#fff;padding:28px 20px 25px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #54281922}
 header .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;opacity:.8;font-weight:700}
-h1{margin:5px 0 4px;font-size:27px;line-height:1.1}header p{margin:0;color:#ffe8d8;font-size:14px}
+h1{margin:7px 0;font-size:30px;line-height:1.08;letter-spacing:-.6px}header p{margin:0;color:#ffeadb;font-size:14px}
 main{max-width:560px;margin:0 auto;padding:16px 14px 34px}
 .tabs{display:flex;gap:8px;margin:0 0 15px}.tab{flex:1;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 8px;font-weight:750;color:var(--muted);font-size:14px}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #3b21100b}
+.panel{background:#fff;border:1px solid #f0e6dc;border-radius:21px;padding:18px;margin-bottom:15px;box-shadow:0 7px 22px #55351b0b}
 .section-title{font-size:17px;font-weight:850;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin:0 0 14px}
 .product{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #f0e9e1}.product:last-child{border:0;padding-bottom:2px}
-.taco{width:42px;height:42px;border-radius:13px;background:#fff0df;display:grid;place-items:center;font-size:22px;flex:none}
-.pinfo{flex:1;min-width:0}.pname{font-weight:800;font-size:15px}.price{font-size:12px;color:var(--muted);margin-top:2px}
+.taco{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#fff1dc,#f8dfbd);display:grid;place-items:center;font-size:24px;flex:none;box-shadow:inset 0 0 0 1px #efd8b8}
+.pinfo{flex:1;min-width:0}.pname{font-weight:800;font-size:15px}.price{display:none}
 .controls{display:flex;align-items:center;gap:10px}.qty{min-width:18px;text-align:center;font-weight:850;font-size:17px;font-variant-numeric:tabular-nums}
 .step{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--ink);font-weight:600}.step.plus{background:var(--red);color:#fff;border-color:var(--red)}
 .summary{background:#fff8ed;border:1px solid #f0ddc7;border-radius:15px;padding:14px;margin-top:15px}.sumrow{display:flex;justify-content:space-between;align-items:center;margin:3px 0;color:var(--muted);font-size:14px}.totalrow{border-top:1px dashed #d9c6b2;margin-top:10px;padding-top:10px;color:var(--ink);font-weight:800}.total{font-size:29px;color:var(--red);font-weight:900;font-variant-numeric:tabular-nums}
@@ -28,11 +28,11 @@ main{max-width:560px;margin:0 auto;padding:16px 14px 34px}
 .hidden{display:none!important}
 .order{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}.orderhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.orderno{font-weight:900;color:var(--red)}.orderdate{font-size:11px;color:var(--muted)}.orderitems{font-size:13px;color:#51463e;margin:8px 0}.ordertotal{font-weight:900;font-size:18px}.orderbuttons{display:flex;gap:8px;margin-top:10px}.smallbtn{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;font-weight:750;font-size:12px;color:var(--ink)}
 .empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff8ed;border:1px solid #f0ddc7;border-radius:14px;padding:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;color:var(--red);margin-top:3px}
-footer{text-align:center;color:#978a80;font-size:11px;padding:8px 0 20px}\n.install-btn{margin-top:15px;border:1px solid #ffe1d0;border-radius:12px;background:#fff;color:#842d19;padding:11px 16px;font-weight:850;font-size:14px;box-shadow:0 2px 8px #32150b25}.install-help{font-size:11px!important;margin-top:8px!important;color:#ffe8d8!important}
+footer{text-align:center;color:#978a80;font-size:11px;padding:8px 0 20px}\n.install-btn{margin-top:17px;border:1px solid #ffe6d6;border-radius:14px;background:#fff;color:#8f351f;padding:12px 17px;font-weight:900;font-size:14px;box-shadow:0 4px 13px #32150b28}.install-help{font-size:11px!important;margin-top:8px!important;color:#ffe8d8!important}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">Sistema de pedidos</div><h1>🌮 Tacos de Barbacoa</h1><p>Barbacoa · Bistec · Chorizo — $17 por taco</p><button id="installApp" class="install-btn" type="button">⬇ Instalar aplicación</button><p id="installHelp" class="install-help" aria-live="polite">Instala la app en tu celular para abrirla desde tu pantalla principal.</p></header>
+<header><div class="eyebrow">Sistema de pedidos</div><h1>🌮 Tacos de Barbacoa</h1><p>Barbacoa · Bistec · Chorizo</p><div class="eyebrow" style="margin-top:9px;letter-spacing:.7px">Precio único · $17 MXN por taco</div><button id="installApp" class="install-btn" type="button">↓ Descargar / instalar aplicación</button><p id="installHelp" class="install-help" aria-live="polite">Instala la app en tu celular para abrirla desde tu pantalla principal.</p></header>
 <main>
 <nav class="tabs"><button class="tab active" id="tabNew">Nuevo pedido</button><button class="tab" id="tabSales">Ventas del día</button></nav>
 <section id="newView">
@@ -54,7 +54,7 @@ footer{text-align:center;color:#978a80;font-size:11px;padding:8px 0 20px}\n.inst
 <section id="salesView" class="hidden">
  <div class="panel">
   <h2 class="section-title">Resumen de ventas de hoy</h2><p class="hint" id="todayLabel"></p>
-  <div class="stats"><div class="stat"><small>Pedidos registrados</small><strong id="ordersCount">0</strong></div><div class="stat"><small>Venta total</small><strong id="salesTotal">$0.00</strong></div><div class="stat"><small>Tacos vendidos</small><strong id="tacosCount">0</strong></div><div class="stat"><small>Precio por taco</small><strong>$17</strong></div></div>
+  <div class="stats"><div class="stat"><small>Pedidos registrados</small><strong id="ordersCount">0</strong></div><div class="stat"><small>Venta total</small><strong id="salesTotal">$0.00</strong></div><div class="stat"><small>Tacos vendidos</small><strong id="tacosCount">0</strong></div></div>
  </div>
  <div class="panel"><h2 class="section-title">Historial de comandas</h2><div id="history"></div></div>
 </section>
@@ -65,7 +65,7 @@ const PRICE=17, products=[{id:'barbacoa',name:'Tacos de Barbacoa',emoji:'🌮'},
 let quantities={barbacoa:0,bistec:0,chorizo:0},lastOrder=null,deferredInstallPrompt=null;
 const $=id=>document.getElementById(id), money=n=>'$'+Number(n).toFixed(2);
 function renderProducts(){
- $('products').innerHTML=products.map(p=>`<div class="product"><div class="taco">${p.emoji}</div><div class="pinfo"><div class="pname">${p.name}</div><div class="price">$17.00 MXN por pieza</div></div><div class="controls"><button class="step" aria-label="Quitar ${p.name}" data-id="${p.id}" data-delta="-1">−</button><span class="qty" id="q-${p.id}">${quantities[p.id]}</span><button class="step plus" aria-label="Agregar ${p.name}" data-id="${p.id}" data-delta="1">+</button></div></div>`).join('');
+ $('products').innerHTML=products.map(p=>`<div class="product"><div class="taco">${p.emoji}</div><div class="pinfo"><div class="pname">${p.name}</div></div><div class="controls"><button class="step" aria-label="Quitar ${p.name}" data-id="${p.id}" data-delta="-1">−</button><span class="qty" id="q-${p.id}">${quantities[p.id]}</span><button class="step plus" aria-label="Agregar ${p.name}" data-id="${p.id}" data-delta="1">+</button></div></div>`).join('');
  document.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;quantities[id]=Math.max(0,quantities[id]+Number(b.dataset.delta));update()}));
 }
 function countTacos(q=quantities){return Object.values(q).reduce((a,b)=>a+b,0)}
