@@ -124,12 +124,12 @@ $('backToHistory').addEventListener('click',()=>{$('deletedPanel').classList.add
 $('purgeDeleted').addEventListener('click',async()=>{
  if(!getDeletedOrders().length)return;
  if(!await appDialog('¿Borrar para siempre todas las comandas eliminadas? Esta acción no se puede deshacer.',{confirmMode:true}))return;
- saveDeletedOrders([]);renderHistory();await appDialog('Comandas eliminadas definitivamente.');show('new');
+ saveDeletedOrders([]);renderHistory();await appDialog('Comandas eliminadas definitivamente.');show('sales');
 });
 $('register').addEventListener('click',registerOrder);
 $('clear').addEventListener('click',()=>{quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update()});
 
-function show(tab){const isNew=tab==='new';$('newView').classList.toggle('hidden',!isNew);$('salesView').classList.toggle('hidden',isNew);$('tabNew').classList.toggle('active',isNew);$('tabSales').classList.toggle('active',!isNew);if(!isNew)renderHistory()}
+function show(tab){const isNew=tab==='new';$('newView').classList.toggle('hidden',!isNew);$('salesView').classList.toggle('hidden',isNew);$('tabNew').classList.toggle('active',isNew);$('tabSales').classList.toggle('active',!isNew);if(!isNew){$('deletedPanel').classList.add('hidden');$('historyPanel').classList.remove('hidden');renderHistory()}}
 $('tabNew').onclick=()=>show('new');$('tabSales').onclick=()=>show('sales');
 renderProducts();update();
 const installButton=$('installApp'),installHelp=$('installHelp');
