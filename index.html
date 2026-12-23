@@ -85,7 +85,7 @@ function registerOrder(){
  const order={id:Date.now(),number:nextNumber(),createdAt:new Date().toISOString(),quantities:{...quantities},count:countTacos(),total:totalFor()};
  const orders=getOrders();orders.push(order);saveOrders(orders);lastOrder=order;quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update();
  // La comanda se guarda en el historial; la descarga queda a elección del usuario.
- // Guardado silencioso: el pedido queda registrado en el historial de ventas.
+ alert('Venta finalizada');
 }
 
 function orderCard(o,deleted=false){
