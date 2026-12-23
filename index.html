@@ -69,7 +69,7 @@ const PRICE=17, products=[{id:'barbacoa',name:'Tacos de Barbacoa',emoji:'🌮'},
 let quantities={barbacoa:0,bistec:0,chorizo:0},lastOrder=null,deferredInstallPrompt=null;
 const $=id=>document.getElementById(id), money=n=>'$'+Number(n).toFixed(2);
 function renderProducts(){
- $('products').innerHTML=products.map(p=>`<div class="product"><div class="taco">${p.emoji}</div><div class="pinfo"><div class="pname">${p.name}</div><div class="price">$17.00 MXN por pieza</div></div><div class="controls"><button class="step" aria-label="Quitar ${p.name}" data-id="${p.id}" data-delta="-1">−</button><span class="qty" id="q-${p.id}">${quantities[p.id]}</span><button class="step plus" aria-label="Agregar ${p.name}" data-id="${p.id}" data-delta="1">+</button></div></div>`).join('');
+ $('products').innerHTML=products.map(p=>`<div class="product"><div class="taco">${p.emoji}</div><div class="pinfo"><div class="pname">${p.name}</div></div><div class="controls"><button class="step" aria-label="Quitar ${p.name}" data-id="${p.id}" data-delta="-1">−</button><span class="qty" id="q-${p.id}">${quantities[p.id]}</span><button class="step plus" aria-label="Agregar ${p.name}" data-id="${p.id}" data-delta="1">+</button></div></div>`).join('');
  document.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;quantities[id]=Math.max(0,quantities[id]+Number(b.dataset.delta));update()}));
 }
 function countTacos(q=quantities){return Object.values(q).reduce((a,b)=>a+b,0)}
