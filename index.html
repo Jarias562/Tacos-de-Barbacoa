@@ -50,7 +50,7 @@ footer{text-align:center;color:#978a80;font-size:11px;padding:8px 0 20px}
   <div class="actions">
    <button class="btn full" id="register" disabled>Registrar pedido</button>
    <button class="btn secondary" id="clear">Limpiar</button>
-   <button class="btn green" id="downloadLast" disabled>Descargar última comanda</button>
+   
   </div>
   <p class="note">El pedido se guarda en este celular. No se solicita nombre del cliente.</p>
  </div>
@@ -109,12 +109,12 @@ function renderHistory(){
  const all=getOrders(),today=new Date().toDateString(),todays=all.filter(o=>new Date(o.createdAt).toDateString()===today);
  $('todayLabel').textContent=new Date().toLocaleDateString('es-MX',{dateStyle:'full'});
  $('ordersCount').textContent=todays.length;$('salesTotal').textContent=money(todays.reduce((s,o)=>s+o.total,0));$('tacosCount').textContent=todays.reduce((s,o)=>s+o.count,0);
- $('history').innerHTML=all.slice().reverse().map(o=>`<div class="order"><div class="orderhead"><span class="orderno">ORDEN #${o.number}</span><span class="orderdate">${dateText(o.createdAt)}</span></div><div class="orderitems">${products.filter(p=>o.quantities[p.id]>0).map(p=>`${o.quantities[p.id]} × ${p.name}`).join(' · ')}<br>${o.count} tacos</div><div class="ordertotal">${money(o.total)} MXN</div><div class="orderbuttons"><button class="smallbtn" data-download="${o.id}">Descargar comanda PNG</button></div></div>`).join('')||'<div class="empty">Todavía no hay pedidos registrados.</div>';
- document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>{const o=all.find(x=>String(x.id)===b.dataset.download);if(o)downloadReceipt(o)}));
+ $('history').innerHTML=all.slice().reverse().map(o=>`<div class="order"><div class="orderhead"><span class="orderno">ORDEN #${o.number}</span><span class="orderdate">${dateText(o.createdAt)}</span></div><div class="orderitems">${products.filter(p=>o.quantities[p.id]>0).map(p=>`${o.quantities[p.id]} × ${p.name}`).join(' · ')}<br>${o.count} tacos</div><div class="ordertotal">${money(o.total)} MXN</div></div>`).join('')||'<div class="empty">Todavía no hay pedidos registrados.</div>';
+
 }
 $('register').addEventListener('click',registerOrder);
 $('clear').addEventListener('click',()=>{quantities={barbacoa:0,bistec:0,chorizo:0};renderProducts();update()});
-$('downloadLast').addEventListener('click',()=>{if(lastOrder)downloadReceipt(lastOrder)});
+
 function show(tab){const isNew=tab==='new';$('newView').classList.toggle('hidden',!isNew);$('salesView').classList.toggle('hidden',isNew);$('tabNew').classList.toggle('active',isNew);$('tabSales').classList.toggle('active',!isNew);if(!isNew)renderHistory()}
 $('tabNew').onclick=()=>show('new');$('tabSales').onclick=()=>show('sales');
 renderProducts();update();
