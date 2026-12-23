@@ -69,7 +69,17 @@ footer{text-align:center;color:#978a80;font-size:11px;padding:8px 0 20px}
 <script>
 const PRICE=17, products=[{id:'barbacoa',name:'Tacos de Barbacoa',emoji:'🌮'},{id:'bistec',name:'Tacos de Bistec',emoji:'🌮'},{id:'chorizo',name:'Tacos de Chorizo',emoji:'🌮'}];
 let quantities={barbacoa:0,bistec:0,chorizo:0},lastOrder=null,deferredInstallPrompt=null;
-const $=id=>document.getElementById(id), money=n=>' $('products').innerHTML=products.map(p=>`<div class="product"><div class="taco">${p.emoji}</div><div class="pinfo"><div class="pname">${p.name}</div><div class="price">$17.00 MXN por pieza</div></div><div class="controls"><button class="step" aria-label="Quitar ${p.name}" data-id="${p.id}" data-delta="-1">−</button><span class="qty" id="q-${p.id}">${quantities[p.id]}</span><button class="step plus" aria-label="Agregar ${p.name}" data-id="${p.id}" data-delta="1">+</button></div></div>`).join('');
+const $=id=>document.getElementById(id), money=n=>String.fromCharCode(36)+Number(n).toFixed(2);
+function appDialog(message,{confirmMode=false}={}){
+ return new Promise(resolve=>{
+  const modal=$('appModal'),cancel=$('appModalCancel'),ok=$('appModalOk');
+  $('appModalText').textContent=message;cancel.classList.toggle('hidden',!confirmMode);modal.classList.remove('hidden');
+  const finish=value=>{modal.classList.add('hidden');ok.removeEventListener('click',yes);cancel.removeEventListener('click',no);resolve(value)};
+  const yes=()=>finish(true),no=()=>finish(false);ok.addEventListener('click',yes);cancel.addEventListener('click',no);
+ });
+}
+function renderProducts(){
+ $('products').innerHTML=products.map(p=>`<div class="product"><div class="taco">${p.emoji}</div><div class="pinfo"><div class="pname">${p.name}</div><div class="price">$17.00 MXN por pieza</div></div><div class="controls"><button class="step" aria-label="Quitar ${p.name}" data-id="${p.id}" data-delta="-1">−</button><span class="qty" id="q-${p.id}">${quantities[p.id]}</span><button class="step plus" aria-label="Agregar ${p.name}" data-id="${p.id}" data-delta="1">+</button></div></div>`).join('');
  document.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.id;quantities[id]=Math.max(0,quantities[id]+Number(b.dataset.delta));update()}));
 }
 function countTacos(q=quantities){return Object.values(q).reduce((a,b)=>a+b,0)}
