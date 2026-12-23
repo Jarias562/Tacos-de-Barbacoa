@@ -114,6 +114,24 @@ $('downloadLast').addEventListener('click',()=>{if(lastOrder)downloadReceipt(las
 function show(tab){const isNew=tab==='new';$('newView').classList.toggle('hidden',!isNew);$('salesView').classList.toggle('hidden',isNew);$('tabNew').classList.toggle('active',isNew);$('tabSales').classList.toggle('active',!isNew);if(!isNew)renderHistory()}
 $('tabNew').onclick=()=>show('new');$('tabSales').onclick=()=>show('sales');
 renderProducts();update();
+
+const installButton=$('installApp'),installHelp=$('installHelp');
+let deferredInstallPrompt=null;
+const appIsInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(appIsInstalled()){installButton.textContent='✓ Aplicación instalada';installHelp.textContent='Abre la aplicación desde el icono de tu pantalla principal.';}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installHelp.textContent='Lista para instalar en este celular.';});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;installButton.textContent='✓ Aplicación instalada';installHelp.textContent='¡Listo! Ya está instalada en este celular.';});
+installButton.addEventListener('click',async()=>{
+ if(appIsInstalled()){installHelp.textContent='La aplicación ya está instalada en este celular.';return;}
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  installHelp.textContent=choice.outcome==='accepted'?'Instalación aceptada. Busca el icono en tu pantalla principal.':'No se instaló todavía. Puedes intentarlo nuevamente desde este botón.';
+  deferredInstallPrompt=null;
+ }else{
+  installHelp.textContent='Para instalar: en Chrome toca ⋮ (arriba a la derecha) y elige “Instalar aplicación” o “Agregar a pantalla principal”. Si no aparece, recarga esta página y vuelve a intentarlo.';
+ }
+});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
