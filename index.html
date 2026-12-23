@@ -29,7 +29,7 @@ main{max-width:560px;margin:0 auto;padding:16px 14px 34px}
 .paymentinput span{font-size:18px;font-weight:800;color:var(--red)}
 .paymentinput input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:18px;font-weight:800;color:var(--ink)}
 .change-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px dashed #d9c6b2;font-size:15px;font-weight:800;color:var(--ink)}
-.change-row strong{font-size:21px;color:var(--green);font-variant-numeric:tabular-nums}
+.change-row strong{font-size:21px;color:#9a6428;font-variant-numeric:tabular-nums}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.btn{border:0;border-radius:13px;padding:14px 10px;font-weight:800;font-size:14px;background:var(--red);color:#fff}.btn:disabled{opacity:.4}.btn.secondary{background:#eee7df;color:var(--ink)}.btn.green{background:var(--green)}.full{grid-column:1/-1}
 .note{font-size:11px;color:var(--muted);text-align:center;margin:12px 3px 0}
 .hidden{display:none!important}
@@ -96,7 +96,7 @@ function renderProducts(){
 }
 function countTacos(q=quantities){return Object.values(q).reduce((a,b)=>a+b,0)}
 function totalFor(q=quantities){return countTacos(q)*PRICE}
-function update(){products.forEach(p=>{const el=$('q-'+p.id);if(el)el.textContent=quantities[p.id]});$('count').textContent=countTacos();$('total').textContent=money(totalFor());const received=Number($('cashReceived').value)||0, due=totalFor();$('changeLabel').textContent=received>=due&&received>0?'Cambio':'Falta por pagar';$('changeAmount').textContent=money(received>=due&&received>0?received-due:Math.max(0,due-received));$('changeAmount').style.color=received>=due&&received>0?'var(--green)':'var(--red)';$('register').disabled=countTacos()===0}
+function update(){products.forEach(p=>{const el=$('q-'+p.id);if(el)el.textContent=quantities[p.id]});$('count').textContent=countTacos();$('total').textContent=money(totalFor());const received=Number($('cashReceived').value)||0, due=totalFor();$('changeLabel').textContent=received>=due&&received>0?'Cambio':'Falta por pagar';$('changeAmount').textContent=money(received>=due&&received>0?received-due:Math.max(0,due-received));$('changeAmount').style.color=received>=due&&received>0?'#9a6428':'var(--red)';$('register').disabled=countTacos()===0}
 function getOrders(){try{return JSON.parse(localStorage.getItem('tacos_orders')||'[]')}catch{return []}}
 function saveOrders(a){localStorage.setItem('tacos_orders',JSON.stringify(a))}
 function getDeletedOrders(){try{return JSON.parse(localStorage.getItem('tacos_deleted_orders')||'[]')}catch{return []}}
@@ -140,6 +140,7 @@ $('purgeDeleted').addEventListener('click',async()=>{
 });
 $('register').addEventListener('click',registerOrder);
 $('cashReceived').addEventListener('input',update);
+$('cashReceived').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();$('cashReceived').blur();}});
 $('clear').addEventListener('click',()=>{quantities={barbacoa:0,bistec:0,chorizo:0};$('cashReceived').value='';renderProducts();update()});
 
 function show(tab){const isNew=tab==='new';$('newView').classList.toggle('hidden',!isNew);$('salesView').classList.toggle('hidden',isNew);$('tabNew').classList.toggle('active',isNew);$('tabSales').classList.toggle('active',!isNew);if(!isNew){$('deletedPanel').classList.add('hidden');$('historyPanel').classList.remove('hidden');renderHistory()}}
