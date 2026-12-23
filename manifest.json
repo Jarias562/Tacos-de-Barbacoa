@@ -1,0 +1,9 @@
+{
+  "name": "Tacos de Barbacoa - Pedidos",
+  "short_name": "Tacos Pedidos",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4eee7",
+  "theme_color": "#8f2f1b",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
